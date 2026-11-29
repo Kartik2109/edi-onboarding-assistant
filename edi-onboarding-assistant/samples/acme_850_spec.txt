@@ -1,0 +1,77 @@
+ACME RETAIL - EDI 850 PURCHASE ORDER IMPLEMENTATION GUIDE
+X12 Version 004010                                   Revision 2.1
+
+1. INTERCHANGE ENVELOPE
+Acme Retail sends all purchase orders using the following identifiers.
+  ISA05 Sender ID Qualifier ........ ZZ
+  ISA06 Interchange Sender ID ...... ACMERETAIL
+  ISA07 Receiver ID Qualifier ...... ZZ
+  ISA08 Interchange Receiver ID .... VENDOR01
+  GS02  Application Sender Code .... ACMERETAIL
+  GS03  Application Receiver Code .. VENDOR01
+  GS08  Version/Release ............ 004010
+Delimiters: element separator *, segment terminator ~, sub-element separator >.
+
+2. SEGMENT SUMMARY (in transmission order)
+  ST   Transaction Set Header ........ Mandatory
+  BEG  Beginning Segment for PO ...... Mandatory, max use 1
+  CUR  Currency ...................... Optional
+  REF  Reference Identification ...... Optional, max 12 (qualifiers DP, IA)
+  DTM  Date/Time Reference ........... Optional (qualifiers 002, 010)
+  N1   Name (Loop N1) ................ Mandatory, N1 loop repeats up to 200 times
+  N3   Address Information ........... Optional (within N1 loop)
+  N4   Geographic Location ........... Optional (within N1 loop)
+  PO1  Baseline Item Data (Loop PO1) . Mandatory, up to 100000 times
+  CTT  Transaction Totals ............ Mandatory
+  SE   Transaction Set Trailer ....... Mandatory
+
+3. SEGMENT DETAIL
+BEG - Beginning Segment for Purchase Order
+  BEG01 Transaction Set Purpose Code. M ID 2/2. Must be 00 (Original).
+  BEG02 Purchase Order Type Code..... M ID 2/2. Use NE (New Order) or SA (Stand-alone Order).
+  BEG03 Purchase Order Number........ M AN 1/22.
+  BEG05 Date......................... M DT 8/8, format CCYYMMDD.
+
+CUR - Currency
+  CUR01 Entity Identifier Code....... M ID 2/2. Always BY.
+  CUR02 Currency Code................ M ID 3/3. Always USD.
+
+REF - Reference Identification
+  REF01 Reference Identification Qualifier. M ID 2/3. DP = Department Number, IA = Vendor Number.
+  REF02 Reference Identification..... M AN 1/30.
+
+DTM - Date/Time Reference
+  DTM01 Date/Time Qualifier.......... M ID 3/3. 002 = Delivery Requested, 010 = Requested Ship.
+  DTM02 Date......................... M DT 8/8.
+  A requested delivery date (DTM*002) should be provided on every order.
+
+N1 - Name
+  N101 Entity Identifier Code........ M ID 2/2. BY (Buying Party) and ST (Ship To) are required on every PO. VN (Vendor) is optional.
+  N102 Name.......................... M AN 1/60.
+  N103 Identification Code Qualifier. O ID 1/2. 91 = Assigned by Seller, 92 = Assigned by Buyer.
+  N104 Identification Code........... O AN 2/80. Required when N103 is used.
+
+N3 - Address Information
+  N301 Address....................... M AN 1/55.
+Ship-To address segments (N3/N4) are recommended.
+
+N4 - Geographic Location
+  N401 City.......................... O AN 2/30.
+  N402 State/Province Code........... O ID 2/2.
+  N403 Postal Code................... O ID 3/15.
+
+PO1 - Baseline Item Data
+  PO101 Assigned Identification...... O AN 1/20.
+  PO102 Quantity Ordered............. M R 1/15. Positive numbers only.
+  PO103 Unit of Measure.............. M ID 2/2. Use EA (Each) or CA (Case).
+  PO105 Basis of Unit Price Code..... O ID 2/2. PE (Price per Each) only.
+  PO106 Product ID Qualifier......... O ID 2/2. BP = Buyer's Part Number.
+  PO107 Product ID................... O AN 1/48.
+  PO108 Product ID Qualifier......... O ID 2/2. VP = Vendor's Part Number.
+  PO109 Product ID................... O AN 1/48.
+
+CTT - Transaction Totals
+  CTT01 Number of Line Items......... M N0 1/6. Must equal the number of PO1 segments.
+
+4. NOTES
+Orders are sent between 02:00 and 04:00 Eastern daily. Test orders use ISA15 = T.

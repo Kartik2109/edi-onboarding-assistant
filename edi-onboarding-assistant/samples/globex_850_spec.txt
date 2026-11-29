@@ -1,0 +1,24 @@
+GLOBEX SUPPLY - 850 PURCHASE ORDER TRADING PARTNER GUIDE (X12 005010)
+
+Envelope: Globex uses ISA qualifier 01 with DUNS 123456789 for both sending and receiving test traffic.
+Our GS sender is GLOBEXPO. Partners must use element separator "|" and segment terminator "~".
+
+Required segments: BEG, REF (with qualifier PO), N1 loop (ST and BT required, SU optional),
+PO1 loop, PID (optional), CTT.
+
+BEG01 must be 00. BEG02 must be KN or SA. BEG03 is the purchase order number, up to 22 characters.
+BEG05 is the order date in CCYYMMDD format.
+
+REF*PO carries the customer PO reference in REF02 (max 30 characters). REF*CO (customer order) may also appear.
+
+N1: N101 is ST (ship-to), BT (bill-to) or SU (supplier). N102 holds the name (max 60).
+Identification code qualifier N103 is 1 (DUNS) or 92 (assigned by buyer) when N104 is present.
+If a ship-to location code is not provided, the order may be rejected.
+
+PO1: PO102 is the quantity ordered. PO103 is the unit of measure, EA or CA. Unit price in PO104
+is required for stock items. Product IDs follow in PO106/PO107 pairs; Globex expects the buyer part
+number (qualifier BP) and, where available, UPC (qualifier UP).
+
+PID01 is F (free-form) and PID05 holds the description, max 80 characters.
+
+CTT01 is the total number of PO1 lines.

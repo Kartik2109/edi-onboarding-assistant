@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "transaction_set": "850",
+  "partner_name": "Acme Retail",
+  "envelope": {
+    "isa_sender_qualifier": "ZZ",
+    "isa_sender_id": "ACMERETAIL",
+    "isa_receiver_qualifier": "ZZ",
+    "isa_receiver_id": "VENDOR01",
+    "gs_sender_id": "ACMERETAIL",
+    "gs_receiver_id": "VENDOR01",
+    "x12_version": "004010",
+    "element_separator": "*",
+    "segment_terminator": "~",
+    "sub_element_separator": ">"
+  },
+  "segments": [
+    {"id": "BEG", "name": "Beginning Segment for Purchase Order", "requirement": "M", "max_use": 1,
+     "elements": [
+       {"position": 1, "name": "Transaction Set Purpose Code", "requirement": "M", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["00"]},
+       {"position": 2, "name": "Purchase Order Type Code", "requirement": "M", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["NE", "SA"]},
+       {"position": 3, "name": "Purchase Order Number", "requirement": "M", "data_type": "AN", "min_length": 1, "max_length": 22},
+       {"position": 5, "name": "Date", "requirement": "M", "data_type": "DT", "min_length": 8, "max_length": 8}
+     ]},
+    {"id": "CUR", "name": "Currency", "requirement": "O", "max_use": 1,
+     "elements": [
+       {"position": 1, "name": "Entity Identifier Code", "requirement": "M", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["BY"]},
+       {"position": 2, "name": "Currency Code", "requirement": "M", "data_type": "ID", "min_length": 3, "max_length": 3, "allowed_values": ["USD"]}
+     ]},
+    {"id": "REF", "name": "Reference Identification", "requirement": "O", "max_use": 12,
+     "qualifier_position": 1, "allowed_qualifiers": ["DP", "IA"],
+     "elements": [
+       {"position": 1, "name": "Reference Identification Qualifier", "requirement": "M", "data_type": "ID", "min_length": 2, "max_length": 3, "allowed_values": ["DP", "IA"]},
+       {"position": 2, "name": "Reference Identification", "requirement": "M", "data_type": "AN", "min_length": 1, "max_length": 30}
+     ]},
+    {"id": "DTM", "name": "Date/Time Reference", "requirement": "O",
+     "qualifier_position": 1, "allowed_qualifiers": ["002", "010"],
+     "elements": [
+       {"position": 1, "name": "Date/Time Qualifier", "requirement": "M", "data_type": "ID", "min_length": 3, "max_length": 3, "allowed_values": ["002", "010"]},
+       {"position": 2, "name": "Date", "requirement": "M", "data_type": "DT", "min_length": 8, "max_length": 8}
+     ]},
+    {"id": "N1", "name": "Name", "requirement": "M", "loop": "N1", "max_use": 200,
+     "qualifier_position": 1, "required_qualifiers": ["BY", "ST"], "allowed_qualifiers": ["VN"],
+     "elements": [
+       {"position": 1, "name": "Entity Identifier Code", "requirement": "M", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["BY", "ST", "VN"]},
+       {"position": 2, "name": "Name", "requirement": "M", "data_type": "AN", "min_length": 1, "max_length": 60},
+       {"position": 3, "name": "Identification Code Qualifier", "requirement": "C", "data_type": "ID", "min_length": 1, "max_length": 2, "allowed_values": ["91", "92"]},
+       {"position": 4, "name": "Identification Code", "requirement": "C", "data_type": "AN", "min_length": 2, "max_length": 80}
+     ]},
+    {"id": "N3", "name": "Address Information", "requirement": "O", "loop": "N1",
+     "elements": [{"position": 1, "name": "Address", "requirement": "M", "data_type": "AN", "min_length": 1, "max_length": 55}]},
+    {"id": "N4", "name": "Geographic Location", "requirement": "O", "loop": "N1",
+     "elements": [
+       {"position": 1, "name": "City", "requirement": "O", "data_type": "AN", "min_length": 2, "max_length": 30},
+       {"position": 2, "name": "State/Province Code", "requirement": "O", "data_type": "ID", "min_length": 2, "max_length": 2},
+       {"position": 3, "name": "Postal Code", "requirement": "O", "data_type": "ID", "min_length": 3, "max_length": 15}
+     ]},
+    {"id": "PO1", "name": "Baseline Item Data", "requirement": "M", "loop": "PO1", "max_use": 100000,
+     "elements": [
+       {"position": 1, "name": "Assigned Identification", "requirement": "O", "data_type": "AN", "min_length": 1, "max_length": 20},
+       {"position": 2, "name": "Quantity Ordered", "requirement": "M", "data_type": "R", "min_length": 1, "max_length": 15},
+       {"position": 3, "name": "Unit of Measure", "requirement": "M", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["EA", "CA"]},
+       {"position": 4, "name": "Unit Price", "requirement": "C", "data_type": "R", "min_length": 1, "max_length": 17},
+       {"position": 5, "name": "Basis of Unit Price Code", "requirement": "O", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["PE"]},
+       {"position": 6, "name": "Product ID Qualifier", "requirement": "O", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["BP"]},
+       {"position": 7, "name": "Product ID", "requirement": "O", "data_type": "AN", "min_length": 1, "max_length": 48},
+       {"position": 8, "name": "Product ID Qualifier", "requirement": "O", "data_type": "ID", "min_length": 2, "max_length": 2, "allowed_values": ["VP"]},
+       {"position": 9, "name": "Product ID", "requirement": "O", "data_type": "AN", "min_length": 1, "max_length": 48}
+     ]},
+    {"id": "CTT", "name": "Transaction Totals", "requirement": "M", "max_use": 1,
+     "elements": [{"position": 1, "name": "Number of Line Items", "requirement": "M", "data_type": "N0", "min_length": 1, "max_length": 6}]}
+  ],
+  "ambiguities": [
+    {"location": "PO1-04", "question": "The guide never says whether unit price (PO104) is mandatory.", "severity": "high", "assumed_in_rules": "Treated as conditional (C), not enforced."},
+    {"location": "DTM*002", "question": "Guide says a delivery date 'should' be provided. Is DTM*002 mandatory?", "severity": "medium", "assumed_in_rules": "Treated as optional."},
+    {"location": "N3/N4", "question": "Ship-To address segments are 'recommended'. Are they mandatory for the ST loop?", "severity": "medium", "assumed_in_rules": "Treated as optional."},
+    {"location": "BEG-04", "question": "BEG04 (release number) is not mentioned. Is it unused or just undocumented?", "severity": "low", "assumed_in_rules": "Ignored."}
+  ]
+}
